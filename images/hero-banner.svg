@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Rider on a 155cc scooter with the text 120 to 180cc Driving Guide">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a63e0"/>
+      <stop offset=".6" stop-color="#1747b8"/>
+      <stop offset="1" stop-color="#0b2565"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1a3d"/>
+      <stop offset="1" stop-color="#060d20"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="400" fill="url(#bg)"/>
+  <g opacity=".12" fill="none" stroke="#fff" stroke-width="2">
+    <circle cx="780" cy="110" r="190"/>
+    <circle cx="780" cy="110" r="140"/>
+    <circle cx="780" cy="110" r="90"/>
+  </g>
+  <rect y="316" width="960" height="84" fill="url(#road)"/>
+  <g stroke="#f6f8ff" stroke-width="5" stroke-linecap="round" opacity=".7">
+    <path d="M40 362h90M190 362h90M340 362h90M490 362h90M640 362h90M790 362h90"/>
+  </g>
+
+  <!-- text -->
+  <text x="56" y="112" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" letter-spacing="4" fill="#cfe0ff">NOVEMBER 2026</text>
+  <text x="56" y="188" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="86" fill="#f6f8ff">120–180cc</text>
+  <text x="56" y="238" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="38" fill="#f6f8ff">Driving Guide</text>
+  <rect x="56" y="262" width="150" height="6" rx="3" fill="#7ea6ff"/>
+
+  <!-- scooter illustration -->
+  <g transform="translate(520 130)" fill="none" stroke="#f6f8ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="70" cy="170" r="42"/>
+    <circle cx="300" cy="170" r="42"/>
+    <circle cx="70" cy="170" r="10" fill="#f6f8ff"/>
+    <circle cx="300" cy="170" r="10" fill="#f6f8ff"/>
+    <path d="M70 170L118 112" />
+    <path d="M118 112L142 40" />
+    <path d="M118 40h50" />
+    <path d="M142 40l-12-18" />
+    <path d="M152 128h112c26 0 36 20 36 42" />
+    <path d="M168 128c-8-22 10-40 36-40h60c22 0 34 10 40 30" />
+    <path d="M200 84l18-34" />
+    <path d="M184 52h58" stroke-width="12"/>
+  </g>
+  <!-- rider -->
+  <g transform="translate(520 130)" fill="#cfe0ff" stroke="none">
+    <circle cx="214" cy="-6" r="22"/>
+    <path d="M196 20h36l22 56-30 10-16-30-14 30h-28z"/>
+  </g>
+  <!-- headlight beam -->
+  <path d="M590 258l-200 -34v68z" fill="#cfe0ff" opacity=".12"/>
+</svg>
