@@ -1,7 +1,7 @@
 /* Service Worker — November 2026 Yamaha 120-180cc Driving Guide
    Strategy: versioned precache, cache-first for static assets,
    network-first for navigations with offline fallback. */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.2.0';
 const CACHE = 'ymg-static-' + VERSION;
 
 const PRECACHE = [
@@ -11,6 +11,8 @@ const PRECACHE = [
   './manifest.webmanifest',
   './css/styles.css',
   './js/app.js',
+  './js/features.js',
+  './css/features.css',
   './favicon.ico',
   './favicon.svg',
   './apple-touch-icon.png',
@@ -30,6 +32,7 @@ const PRECACHE = [
   './icons/shortcut-checklist.png',
   './icons/shortcut-models.png',
   './icons/shortcut-safety.png',
+  './icons/shortcut-scenarios.png',
   './images/hero-banner.svg',
   './images/diagrams/braking-balance.svg',
   './images/diagrams/cornering-line.svg',
@@ -41,7 +44,12 @@ const toURL = (p) => new URL(p, self.registration.scope).toString();
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(PRECACHE.map(toURL)))
+      .then(async (cache) => {
+        const results = await Promise.allSettled(PRECACHE.map((p) => cache.add(toURL(p))));
+        const core = ['./', './index.html', './offline.html', './css/styles.css', './js/app.js'];
+        const failedCore = results.some((r, i) => r.status === 'rejected' && core.includes(PRECACHE[i]));
+        if (failedCore) throw new Error('core files failed to cache');
+      })
       .then(() => self.skipWaiting())
   );
 });

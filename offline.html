@@ -2,6 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JO1lYK48oHPwIhd7Ee7WMf1dHr9ab0QvF9y6Jnjt3Zk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Offline · Yamaha 120-180 Guide</title>
 <meta name="description" content="Offline quick reference: emergency steps and T-CLOCS pre-ride checks for Yamaha 120-180cc motorcycles.">
@@ -69,7 +71,7 @@
       <li><strong>Tire blowout:</strong> grip firmly, ease off the throttle smoothly, brake lightly with the <em>good</em> wheel only, steer to the shoulder.</li>
       <li><strong>Brake fade:</strong> downshift for engine braking, pump gently, slow using the road, stop and cool 15-20 minutes.</li>
       <li><strong>Hydroplaning:</strong> no hard braking or steering. Hold straight, roll off the throttle until the tires grip.</li>
-      <li><strong>Stalled in water:</strong> do not keep cranking. Push to dry ground and have it inspected.</li>
+      <li><strong>Stalled or submerged in water:</strong> do NOT restart (hydrolock risk, it can bend the engine internals). Push to dry ground and have it inspected before any start attempt.</li>
     </ul>
   </section>
 
@@ -87,19 +89,21 @@
 
   <section class="card" aria-labelledby="h-smart">
     <h2 id="h-smart">Smart Key battery dead?</h2>
-    <p>Hold the fob against the marked area around the main switch, then turn or press the switch within a few seconds. Exact position varies by model: check your owner's manual. Replace the fob battery soon.</p>
+    <p>Steps differ by model. Many Smart Key bikes have an Emergency Mode: use the mechanical key to open the seat, then follow the procedure in your owner's manual using the ID number from your key ID card. Keep that card somewhere safe, and replace the fob battery soon.</p>
   </section>
 
   <div class="row">
     <a class="btn" href="./">Open the full guide</a>
-    <button class="btn secondary" type="button" onclick="location.reload()">Try again</button>
-    <button class="btn secondary" type="button" onclick="window.print()">Print this page</button>
+    <button class="btn secondary" type="button" id="retry">Try again</button>
+    <button class="btn secondary" type="button" id="print">Print this page</button>
   </div>
 
   <footer>Independent guide. Not affiliated with Yamaha Motor Co., Ltd. Your owner's manual takes priority.</footer>
 </div>
 <script>
   window.addEventListener('online', function () { location.replace('./'); });
+  document.getElementById('retry').addEventListener('click', function () { location.reload(); });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
 </script>
 </body>
 </html>

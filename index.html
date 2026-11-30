@@ -2,6 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-y1HNjURmCT9GJfMPM59sUTu8HT2AvyTqivx1jxk6atY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>November 2026 Yamaha Motorcycle 120-180cc Driving Guide</title>
 <meta name="description" content="Offline-ready riding guide for November 2026 Yamaha 120-180cc motorcycles: CVT/YECVT and manual technique, braking, cornering, weather scenarios, T-CLOCS checklist, tire pressures and emergency help.">
@@ -38,12 +40,18 @@
 /* Apply saved theme before first paint to avoid a flash. */
 (function () {
   try {
+    var d = document.documentElement;
     var t = JSON.parse(localStorage.getItem('ymg-theme'));
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    if (t === 'light' || t === 'dark' || t === 'sunlight') d.setAttribute('data-theme', t);
+    if (JSON.parse(localStorage.getItem('ymg-glove'))) d.classList.add('glove');
+    if (JSON.parse(localStorage.getItem('ymg-lowpower'))) d.classList.add('lowpower');
+    var l = JSON.parse(localStorage.getItem('ymg-lang'));
+    if (l === 'fil') d.setAttribute('lang', 'fil');
   } catch (e) {}
 })();
 </script>
 <link rel="stylesheet" href="./css/styles.css">
+<link rel="stylesheet" href="./css/features.css">
 </head>
 <body>
 
@@ -58,6 +66,7 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
     <symbol id="i-system" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
     <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/></symbol>
     <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 4-2.4M22 8.8a15 15 0 0 0-7.5-3.7M5 12.5a10 10 0 0 1 3-1.8M19 12.5a10 10 0 0 0-3.5-2M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></symbol>
@@ -72,6 +81,21 @@
     <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-7h5l4 7M9.5 10L8 6H6M14.5 10l1-4h3"/></symbol>
     <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
     <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6 7-3 0-4.5-1.5-6-4l-2-3.5a1.5 1.5 0 0 1 2.5-1.5L8 15"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 4l11 8-11 8zM19 4v16"/></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
   </defs>
 </svg>
 
@@ -91,6 +115,15 @@
       <button id="install-btn" class="btn btn-primary btn-sm" type="button" hidden>
         <svg class="ic" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
         <span>Install</span>
+      </button>
+      <button id="search-btn" class="icon-btn" type="button" aria-label="Search the guide (Ctrl+K)" title="Search (Ctrl+K)">
+        <svg class="ic" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+      </button>
+      <button id="glove-btn" class="icon-btn" type="button" aria-pressed="false" aria-label="Glove mode: off" title="Glove mode">
+        <svg class="ic" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-hand"/></svg>
+      </button>
+      <button id="settings-btn" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+        <svg class="ic" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg>
       </button>
       <button id="theme-btn" class="icon-btn" type="button" aria-label="Theme: system. Activate to change theme." title="Change theme">
         <svg class="ic" width="24" height="24" aria-hidden="true" focusable="false"><use id="theme-icon" href="#i-system"/></svg>
@@ -174,6 +207,8 @@
           </label>
         </fieldset>
         <div id="class-tip" class="callout callout-info" aria-live="polite"></div>
+        <div data-mount="mybike"></div>
+        <div data-mount="parking"></div>
       </section>
 
       <section class="block" aria-labelledby="h-highlights">
@@ -234,7 +269,8 @@
 
       <div class="tabs" data-tabs>
         <div class="tablist" role="tablist" aria-label="Riding technique topics">
-          <button role="tab" id="tab-cvt" aria-controls="panel-cvt" aria-selected="true" type="button">CVT &amp; YECVT</button>
+          <button role="tab" id="tab-cvt" aria-controls="panel-cvt" aria-selected="true" type="button">CVT scooters</button>
+          <button role="tab" id="tab-yecvt" aria-controls="panel-yecvt" aria-selected="false" tabindex="-1" type="button">YECVT trainer</button>
           <button role="tab" id="tab-manual" aria-controls="panel-manual" aria-selected="false" tabindex="-1" type="button">Manual &amp; VVA</button>
           <button role="tab" id="tab-braking" aria-controls="panel-braking" aria-selected="false" tabindex="-1" type="button">Braking</button>
           <button role="tab" id="tab-cornering" aria-controls="panel-cornering" aria-selected="false" tabindex="-1" type="button">Cornering</button>
@@ -271,6 +307,26 @@
             <li>Before a corner exit on a climb to avoid the scooter bogging.</li>
           </ul>
           <p class="callout callout-info"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Control layout and behavior differ by model and software. Confirm the exact buttons and display icons in your owner's manual.</span></p>
+        </div>
+
+        <div role="tabpanel" id="panel-yecvt" aria-labelledby="tab-yecvt" tabindex="0" class="tabpanel" hidden>
+          <h2>YECVT riding guide (NMAX Tech MAX &amp; Aerox SP)</h2>
+          <p>YECVT replaces the usual flyweights and centrifugal force with an <strong>electronically controlled motor</strong> that moves the drive pulley. That gives you control over how power is released and adds real engine braking. Two things are in your hands: the <strong>mode lever</strong> and the <strong>three-level downshift button</strong>.</p>
+          <h3>Mode lever (Touring / Sport)</h3>
+          <p>A lever on the right side of the handlebar changes the drive mode. Touring (T) is relaxed and smooth: choose it for traffic, rain and cruising. Sport (S) holds more revs and responds faster: choose it for hills and clean overtakes on dry roads.</p>
+          <h3>Downshift button: three steps</h3>
+          <p>Yamaha describes a three-level downshift. Each tap steps the CVT to a lower ratio for stronger engine braking while keeping power ready for the corner exit. A <strong>fourth tap, or closing the throttle, returns it to normal.</strong></p>
+          <div class="table-wrap"><table class="table">
+            <caption class="sr-only">Suggested use of each downshift level</caption>
+            <thead><tr><th scope="col">Tap</th><th scope="col">Suggested use</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Level 1</th><td>Overtake preparation, gentle slowing for traffic, light corner-entry engine braking.</td></tr>
+              <tr><th scope="row">Level 2</th><td>Normal corner entry, moderate descents, getting ready to pass at speed.</td></tr>
+              <tr><th scope="row">Level 3</th><td>Steep descents and strong engine braking. Use before the hill, not halfway down.</td></tr>
+            </tbody>
+          </table></div>
+          <p class="callout callout-info"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>The exact behavior of each level is not published in detail. The table is a <strong>general technique guide</strong>. Try each level in a safe, empty place to learn how it feels, and confirm in your owner's manual.</span></p>
+          <div data-mount="yecvt-trainer"></div>
         </div>
 
         <div role="tabpanel" id="panel-manual" aria-labelledby="tab-manual" tabindex="0" class="tabpanel" hidden>
@@ -569,6 +625,10 @@
       </div>
       <p class="muted small">PSI values are common reference figures for street use, checked <strong>cold</strong>. Always confirm against the tire placard (swingarm or under the seat) and your owner's manual. Specs and feature availability vary by market and trim.</p>
 
+      <div data-mount="tirecalc"></div>
+      <div data-mount="tracker"></div>
+      <div class="accordion" data-accordion data-mount="yconnect-models"></div>
+
       <div class="tool" id="tool-break">
         <h2>Break-in assistant (0–1,000 km)</h2>
         <form id="break-form" novalidate>
@@ -600,6 +660,8 @@
       </header>
 
       <div class="print-only print-title">Emergency &amp; Troubleshooting — November 2026 Yamaha 120-180cc Driving Guide</div>
+
+      <div data-mount="sos"></div>
 
       <div class="accordion" data-accordion>
         <article class="acc-item acc-danger">
@@ -661,14 +723,18 @@
         <article class="acc-item">
           <h2><button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc-smart" id="accb-smart"><span>Smart Key dead-battery start</span><svg class="ic" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h2>
           <div class="acc-panel" id="acc-smart" role="region" aria-labelledby="accb-smart" hidden>
-            <p>If the Smart Key fob battery is flat, the scooter may not recognize it. Use this general bypass; <strong>the exact fob position and key-release method vary by model</strong>, so confirm in your owner's manual.</p>
+            <p>Yamaha Smart Key scooters have an <strong>Emergency Mode</strong> for when the smart key is lost, damaged or its battery is flat. You need two things: the <strong>mechanical key</strong> and the <strong>identification (ID) number</strong> from the ID card that came with the bike. If both the smart key and the ID number are lost, the whole system may have to be replaced, so photograph the card and keep it away from the bike.</p>
+            <p class="callout callout-warn"><svg class="ic" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg><span><strong>Steps differ by model.</strong> The example below comes from the Yamaha TMAX owner's manual. Confirm the procedure in your own manual or with your dealer before you rely on it.</span></p>
             <ol class="steps">
-              <li>Take the mechanical emergency key out of the fob if you need to open the seat or fuel lid.</li>
-              <li>Hold the fob <strong>against the marked antenna area</strong> around the main switch (the symbol on the switch surround).</li>
-              <li>Keep it there and turn or press the main switch within a few seconds. The immobilizer reads the fob without its battery.</li>
-              <li>Start the engine as normal. Don't switch it off until you reach a shop or home.</li>
-              <li>Replace the fob coin cell (commonly a CR2032, check yours) as soon as you can.</li>
+              <li>Stop in a safe place and switch off.</li>
+              <li>Use the <strong>mechanical key</strong> to unlock and open the seat. Check that the storage light comes on.</li>
+              <li>Press the <strong>ON switch once</strong>.</li>
+              <li>Without latching the seat, <strong>raise and lower it three times within 10 seconds</strong>. The smart key indicator lights for 3 seconds: you are in Emergency Mode.</li>
+              <li>When the indicator goes out, enter the ID number <strong>one digit at a time</strong>: hold the switch named in your manual, the indicator flashes, and release after as many flashes as the digit (1 flash = 1, 2 flashes = 2).</li>
+              <li>A correct number lights the indicator for <strong>10 seconds</strong>. Press ON in that time and start the engine.</li>
             </ol>
+            <p class="muted small">Emergency Mode cancels if you pause for 10 seconds, let the indicator flash 9 or more times, press OFF/LOCK, or enter a wrong number (rapid flashing for 3 seconds). Then start over. Replace the key battery soon.</p>
+            <div data-mount="smartkey"></div>
           </div>
         </article>
 
@@ -687,7 +753,7 @@
                   <tr><th scope="row">Oil</th><td>Low oil pressure or level</td><td>Stop immediately, switch off, check level. Don't continue.</td></tr>
                   <tr><th scope="row">Battery / charging</th><td>Low charging or voltage</td><td>Reduce electrical loads; head to a shop.</td></tr>
                   <tr><th scope="row">Y-Connect</th><td>Connection with phone app lost or error</td><td>Check Bluetooth and the app. The bike still rides normally.</td></tr>
-                  <tr><th scope="row">Smart Key</th><td>Fob not found / low battery</td><td>Replace the fob battery or use the bypass above.</td></tr>
+                  <tr><th scope="row">Smart Key</th><td>Fob not found / low battery</td><td>Replace the key battery, or use Emergency Mode (see Smart Key section).</td></tr>
                   <tr><th scope="row">Side stand</th><td>Stand is down; engine cut-off active</td><td>Retract the stand fully. If it stays on, inspect the switch.</td></tr>
                   <tr><th scope="row">Fuel</th><td>Low fuel</td><td>Refuel soon: running dry can damage the fuel pump.</td></tr>
                 </tbody>
@@ -704,7 +770,7 @@
               <li>Check the kill switch is on RUN, the side stand is up and (manual) the bike is in neutral or the clutch is pulled in.</li>
               <li>Check fuel. Make sure the Smart Key or key is recognized.</li>
               <li>Try the starter in short bursts (up to 5 seconds). Long cranking drains the battery.</li>
-              <li><strong>If it stalled in water, do NOT keep cranking.</strong> Water in the engine can bend parts. Push it to dry ground and have it inspected before starting.</li>
+              <li><strong>If it stalled or was submerged in water, do NOT restart it (hydrolock risk).</strong> Water in the cylinder can bend the connecting rod. Switch off, push it to dry ground, and have it inspected before any start attempt.</li>
             </ol>
           </div>
         </article>
@@ -746,5 +812,6 @@
 
 <noscript><div class="noscript">This guide needs JavaScript for navigation and the checklist. Basic content is available on the <a href="./offline.html">offline quick reference</a>.</div></noscript>
 <script src="./js/app.js" defer></script>
+<script src="./js/features.js" defer></script>
 </body>
 </html>

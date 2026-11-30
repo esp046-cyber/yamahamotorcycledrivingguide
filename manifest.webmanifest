@@ -48,6 +48,13 @@
       "description": "Blowout, brake fade, Smart Key and warning lights",
       "url": "./index.html#emergency",
       "icons": [{ "src": "./icons/shortcut-safety.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Rain & Hazard Guide",
+      "short_name": "Rain",
+      "description": "Rain, flood, night and road hazard riding guide",
+      "url": "./index.html#scenarios",
+      "icons": [{ "src": "./icons/shortcut-scenarios.png", "sizes": "96x96", "type": "image/png" }]
     }
   ],
   "screenshots": [
