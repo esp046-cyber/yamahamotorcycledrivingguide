@@ -116,11 +116,12 @@
   const themeIcon = $('#theme-icon');
   const themeMetas = $$('meta[name="theme-color"]');
   const metaDefaults = themeMetas.map((m) => ({ el: m, content: m.getAttribute('content'), media: m.getAttribute('media') }));
-  const THEME_COLORS = { light: '#1747b8', dark: '#0b111b' };
+  const THEME_COLORS = { light: '#1747b8', dark: '#0b111b', sunlight: '#ffffff' };
   const THEME_META = {
     system: { icon: 'i-system', label: 'system' },
     light: { icon: 'i-sun', label: 'light' },
-    dark: { icon: 'i-moon', label: 'dark' }
+    dark: { icon: 'i-moon', label: 'dark' },
+    sunlight: { icon: 'i-contrast', label: 'sunlight high-contrast' }
   };
   let theme = store.get(KEYS.theme, 'system');
   if (!THEME_META[theme]) theme = 'system';
@@ -141,7 +142,8 @@
     if (announce) toast(`Theme: ${info.label}`, { timeout: 1600 });
   }
   themeBtn.addEventListener('click', () => {
-    theme = theme === 'system' ? 'light' : theme === 'light' ? 'dark' : 'system';
+    const order = ['system', 'light', 'dark', 'sunlight'];
+    theme = order[(order.indexOf(theme) + 1) % order.length];
     store.set(KEYS.theme, theme);
     applyTheme(true);
   });
@@ -322,20 +324,25 @@
     // 125cc CVT — Blue Core / Blue Core Hybrid
     { id: 'mio-i125', name: 'Mio i125 / i125 S', cls: 'cvt125', cc: 125, cooling: 'Air-cooled', engine: '125cc Blue Core, fuel-injected', trans: 'CVT automatic', features: ['Blue Core engine', 'Fuel injection', 'Everyday commuter'], f: 25, rs: 29, rp: 33, fuel: FUEL, oil: SCOOTER_OIL },
     { id: 'mio-soul', name: 'Mio Soul i125 / i125 S', cls: 'cvt125', cc: 125, cooling: 'Air-cooled', engine: '125cc Blue Core, fuel-injected', trans: 'CVT automatic', features: ['Blue Core engine', 'Comfortable seat & step-through', 'Easy low-speed handling'], f: 25, rs: 29, rp: 33, fuel: FUEL, oil: SCOOTER_OIL },
-    { id: 'mio-gear', name: 'Mio Gear S Hybrid', cls: 'cvt125', cc: 125, cooling: 'Air-cooled', engine: '125cc Blue Core Hybrid', trans: 'CVT automatic', features: ['Blue Core Hybrid', 'Stop & Start behavior', 'Utility storage'], f: 25, rs: 29, rp: 33, fuel: FUEL, oil: SCOOTER_OIL },
+    { id: 'mio-gear', name: 'Mio Gear S Hybrid', cls: 'cvt125', cc: 125, cooling: 'Air-cooled', engine: '125cc Blue Core Hybrid', trans: 'CVT automatic', features: ['Blue Core Hybrid', 'Stop & Start System', 'Power assist', 'Utility storage'], f: 25, rs: 29, rp: 33, fuel: FUEL, oil: SCOOTER_OIL,
+      notes: ['2026 Mio Gear S: 125cc air-cooled Blue Core Hybrid with a Smart Motor Generator that gives a small electric boost at take-off, mainly on inclines.', 'Stop & Start System: the engine shuts off at idle and restarts when you open the throttle. Keep your feet down at stops and be ready for the restart.', 'Disc front / drum rear brakes. 110/70-12 tubeless tires on 12-inch alloy wheels. About 5.1 L fuel tank and 18.6 L under-seat storage. Kerb weight about 95-96 kg.'] },
     { id: 'mio-gravis', name: 'Mio Gravis (Y-Connect)', cls: 'cvt125', cc: 125, cooling: 'Air-cooled', engine: '125cc Blue Core Hybrid', trans: 'CVT automatic', features: ['Y-Connect smartphone link', 'Blue Core Hybrid', 'Larger-wheel stability'], f: 25, rs: 29, rp: 33, fuel: FUEL, oil: SCOOTER_OIL },
     { id: 'mio-fazzio', name: 'Mio Fazzio', cls: 'cvt125', cc: 125, cooling: 'Air-cooled', engine: '125cc Blue Core Hybrid', trans: 'CVT automatic', features: ['Retro styling', 'Blue Core Hybrid', 'Light steering'], f: 25, rs: 29, rp: 33, fuel: FUEL, oil: SCOOTER_OIL },
     // 155cc CVT / YECVT
-    { id: 'lexi', name: 'Lexi LX 155', cls: 'cvt155', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: 'CVT automatic', features: ['VVA (Variable Valve Actuation)', 'Sporty urban scooter'], f: 29, rs: 33, rp: 36, fuel: FUEL, oil: SCOOTER_OIL },
-    { id: 'aerox', name: 'Aerox 155', cls: 'cvt155', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: 'CVT automatic', features: ['VVA', 'Sport scooter chassis', 'ABS / TCS on some trims'], f: 29, rs: 33, rp: 36, fuel: FUEL, oil: SCOOTER_OIL },
-    { id: 'aerox-sp', name: 'Aerox SP', cls: 'cvt155', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: 'YECVT automatic', features: ['VVA', 'YECVT: T-Mode / S-Mode', 'Y-Shift downshift'], f: 29, rs: 33, rp: 36, fuel: FUEL, oil: SCOOTER_OIL },
-    { id: 'nmax', name: 'NMAX 155 (Standard)', cls: 'cvt155', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: 'CVT automatic', features: ['VVA', 'Maxi-scooter comfort', 'ABS', 'Large under-seat storage'], f: 29, rs: 33, rp: 36, fuel: FUEL, oil: SCOOTER_OIL },
-    { id: 'nmax-tech', name: 'NMAX Tech MAX', cls: 'cvt155', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: 'YECVT automatic', features: ['VVA', 'YECVT: T-Mode / S-Mode', 'Y-Shift downshift', 'Smart Key', 'Y-Connect', 'TCS & ABS'], f: 29, rs: 33, rp: 36, fuel: FUEL, oil: SCOOTER_OIL },
+    { id: 'lexi', name: 'Lexi LX 155', cls: 'cvt155', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: 'CVT automatic', features: ['VVA (Variable Valve Actuation)', 'Flat floorboard', 'Sporty urban scooter'], f: 29, rs: 33, rp: 36, spec: 'Zigwheels PH listing: 4.2 L tank, 1.0 L oil, front disc and rear drum, 90/90-14 front and 100/90-14 rear tubeless, 116 kg kerb, 770 mm seat, 135 mm ground clearance. Verify against your own bike.', fuel: FUEL, oil: SCOOTER_OIL,
+      notes: ['155cc liquid-cooled VVA engine with CVT automatic and a flat footboard. Roll on the throttle smoothly: the VVA surge arrives in the upper mid-range.', 'Earlier sources disagreed on some Lexi figures, so the published listing is shown under Published specs. ABS/TCS fitment may differ by trim. Check your own bike and owner\'s manual.'] },
+    { id: 'aerox', name: 'Aerox 155', cls: 'cvt155', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: 'CVT automatic', features: ['VVA', 'Sport scooter chassis', 'Rear disc brake', 'Single-channel ABS', 'TCS', 'Stop & Start System', 'USB-C socket'], f: 29, rs: 33, rp: 36, spec: 'Zigwheels PH listing (Standard): 5.5 L tank, 1.0 L oil, front and rear disc, 110/80-14 front and 140/70-14 rear tubeless, 130 kg kerb, 790 mm seat, 145 mm ground clearance. The SP is not listed separately.', fuel: FUEL, oil: SCOOTER_OIL,
+      notes: ['All-new Aerox: 155cc liquid-cooled VVA engine, rear disc brake, single-channel ABS, traction control (TCS) and Stop & Start System.', 'Built-in USB-C socket and about 5.5 L fuel tank. Keep TCS on in the wet and use the Stop & Start System as described in Road & Weather.'] },
+    { id: 'aerox-sp', name: 'Aerox SP', cls: 'cvt155', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: 'YECVT automatic', features: ['VVA', 'YECVT: Touring / Sport modes', 'Three-level downshift', 'TFT display'], f: 29, rs: 33, rp: 36, fuel: FUEL, oil: SCOOTER_OIL,
+      notes: ['Top Aerox variant with YECVT (electronically controlled CVT), a mode lever on the right handlebar and a three-level downshift button. See the YECVT trainer in Riding Techniques.'] },
+    { id: 'nmax', name: 'NMAX 155 (Standard)', cls: 'cvt155', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: 'CVT automatic', features: ['VVA', 'Maxi-scooter comfort', 'ABS', 'Large under-seat storage'], f: 29, rs: 33, rp: 36, spec: 'Zigwheels PH listing (Standard): 7.1 L tank, 1.0 L oil, front and rear disc, 110/70-13 front and 130/70-13 rear tubeless, 131 kg kerb. The Tech MAX is not listed separately.', fuel: FUEL, oil: SCOOTER_OIL },
+    { id: 'nmax-tech', name: 'NMAX Tech MAX', cls: 'cvt155', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: 'YECVT automatic', features: ['VVA', 'YECVT: Touring / Sport modes', 'Three-level downshift', 'Smart Key', 'Y-Connect', 'TCS & ABS'], f: 29, rs: 33, rp: 36, fuel: FUEL, oil: SCOOTER_OIL, smart: true,
+      notes: ['YECVT with a mode lever on the right handlebar and a three-level downshift button. See the YECVT trainer in Riding Techniques.', 'Smart Key: learn the Emergency Mode start in Emergency Help, and keep a photo of your ID card.'] },
     // 125cc manual / utility / trail
     { id: 'ytx125', name: 'YTX 125', cls: 'manual', cc: 125, cooling: 'Air-cooled', engine: '125cc single-cylinder', trans: 'Manual gearbox', features: ['Utility / trail styling', 'Tough rugged build', 'Wet clutch'], f: 25, rs: 29, rp: 33, fuel: FUEL, oil: MANUAL_OIL },
     { id: 'xtz125', name: 'XTZ 125', cls: 'manual', cc: 125, cooling: 'Air-cooled', engine: '125cc single-cylinder', trans: 'Manual gearbox', features: ['Light dual-purpose trail bike', 'High ground clearance', 'Wet clutch'], f: 25, rs: 28, rp: 32, fuel: FUEL, oil: MANUAL_OIL },
     // 155cc manual — VVA, 6-speed
-    { id: 'sniper', name: 'Sniper 155 / R', cls: 'manual', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: '6-speed manual, assist & slipper clutch', features: ['VVA', '6-speed', 'Assist & slipper clutch', 'Underbone agility'], f: 29, rs: 32, rp: 36, fuel: FUEL, oil: MANUAL_OIL },
+    { id: 'sniper', name: 'Sniper 155 / R', cls: 'manual', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: '6-speed manual, assist & slipper clutch', features: ['VVA', '6-speed', 'Assist & slipper clutch', 'Underbone agility'], f: 29, rs: 32, rp: 36, spec: 'Zigwheels PH listing: 5.4 L tank, 1.10 L oil, front and rear disc, 90/80-17 front and 120/70-17 rear, 119 kg kerb, 17.7 hp, 14.4 Nm.', fuel: FUEL, oil: MANUAL_OIL },
     { id: 'r15', name: 'YZF-R15', cls: 'manual', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: '6-speed manual, assist & slipper clutch', features: ['VVA', 'Assist & slipper clutch', 'Traction Control (TCS)', 'Dual-channel ABS', 'Sport fairing'], f: 29, rs: 33, rp: 36, fuel: FUEL, oil: MANUAL_OIL },
     { id: 'r15m', name: 'YZF-R15M', cls: 'manual', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: '6-speed manual, quickshifter, assist & slipper clutch', features: ['VVA', 'Quickshifter', 'Traction Control (TCS)', 'Dual-channel ABS', 'Sport fairing'], f: 29, rs: 33, rp: 36, fuel: FUEL, oil: MANUAL_OIL },
     { id: 'mt15', name: 'MT-15', cls: 'manual', cc: 155, cooling: 'Liquid-cooled', engine: '155cc Blue Core with VVA', trans: '6-speed manual, assist & slipper clutch', features: ['VVA', 'Naked street fighter', 'Assist & slipper clutch', 'ABS'], f: 29, rs: 33, rp: 36, fuel: FUEL, oil: MANUAL_OIL },
@@ -406,9 +413,11 @@
         <dt>Engine</dt><dd>${esc(m.engine)}</dd>
         <dt>Transmission</dt><dd>${esc(m.trans)}</dd>
         <dt>Highlights</dt><dd>${esc(m.features.join(' · '))}</dd>
+        ${m.notes ? `<dt>Riding notes</dt><dd>${m.notes.map((n) => `<span style="display:block;margin-block-end:6px">${esc(n)}</span>`).join('')}</dd>` : ''}
         <dt>Tire PSI (cold)</dt><dd>Front ${m.f} · Rear solo ${m.rs} · Rear pillion ${m.rp}</dd>
         <dt>Fuel</dt><dd>${esc(m.fuel)}</dd>
         <dt>Engine oil</dt><dd>${esc(m.oil)}</dd>
+        ${m.spec ? `<dt>Published specs</dt><dd>${esc(m.spec)}</dd>` : ''}
         <dt>Oil change</dt><dd>First service at about 1,000 km, then roughly every 3,000-4,000 km, or as your manual and shop advise.</dd>
         <dt>Break-in</dt><dd>0-500 km: ${m.cls === 'manual' ? 'stay under about 5,000 rpm and half throttle' : 'stay under about 50 km/h and half throttle'}. 500-1,000 km: ${m.cls === 'manual' ? 'up to about 7,000 rpm' : 'up to about 70 km/h'} with varied ${kmUnit}. Avoid full throttle and hard launches throughout.</dd>
       </dl>
@@ -738,6 +747,24 @@
   /* ------------------------------------------------------------------
      Init
   ------------------------------------------------------------------ */
+  /* Small public API used by js/features.js */
+  window.YMG = {
+    $, $$, esc, icon, store, KEYS, toast, openModal, closeModal,
+    MODELS, CLASS_TAG, CLASS_LABEL,
+    getClass: () => bikeClass,
+    setClass(cls) {
+      if (!CLASS_TIPS[cls]) return;
+      bikeClass = cls;
+      store.set(KEYS.cls, bikeClass);
+      renderClassTip();
+      renderTclocs();
+    },
+    renderModels, renderTclocs,
+    cycleTheme: () => themeBtn.click(),
+    getTheme: () => theme,
+    setTheme(t) { if (!THEME_META[t]) return; theme = t; store.set(KEYS.theme, theme); applyTheme(false); }
+  };
+
   renderClassTip();
   renderTclocs();
   renderModels();
