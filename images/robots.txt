@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-# Site: https://esp046-cyber.github.io/yamahamotorcycledrivingguide/
