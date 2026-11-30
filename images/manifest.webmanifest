@@ -1,0 +1,57 @@
+{
+  "id": "./",
+  "name": "November 2026 Yamaha Motorcycle 120-180cc Driving Guide",
+  "short_name": "Yamaha 120-180 Guide",
+  "description": "Offline-ready riding guide for November 2026 Yamaha 120-180cc motorcycles: technique, T-CLOCS checklist, tire pressures and emergency help.",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#1747b8",
+  "background_color": "#0b111b",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "navigation", "utilities", "lifestyle"],
+  "icons": [
+    { "src": "./icons/icon-72.png", "sizes": "72x72", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon-monochrome-192.png", "sizes": "192x192", "type": "image/png", "purpose": "monochrome" },
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pre-Ride Checklist",
+      "short_name": "Checklist",
+      "description": "Open the T-CLOCS pre-ride inspection",
+      "url": "./index.html#tclocs",
+      "icons": [{ "src": "./icons/shortcut-checklist.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Models & Tire PSI",
+      "short_name": "Models",
+      "description": "Search 120-180cc models and tire pressures",
+      "url": "./index.html#models",
+      "icons": [{ "src": "./icons/shortcut-models.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Emergency Help",
+      "short_name": "Safety",
+      "description": "Blowout, brake fade, Smart Key and warning lights",
+      "url": "./index.html#emergency",
+      "icons": [{ "src": "./icons/shortcut-safety.png", "sizes": "96x96", "type": "image/png" }]
+    }
+  ],
+  "screenshots": [
+    { "src": "./screenshots/screenshot-narrow.png", "sizes": "720x1280", "type": "image/png", "form_factor": "narrow", "label": "Home screen with bike class selector and safety highlights" },
+    { "src": "./screenshots/screenshot-wide.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Desktop layout with sidebar navigation" }
+  ]
+}
