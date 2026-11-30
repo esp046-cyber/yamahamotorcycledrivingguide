@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="Labeled motorcycle inspection diagram: Tires and wheels, Controls, Lights and electrics, Oil and fluids, Chassis and chain or CVT, Stands">
+  <rect width="800" height="420" fill="#eef2f9"/>
+  <text x="400" y="36" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="26" fill="#0f1b2d">T-CLOCS inspection points</text>
+
+  <path d="M40 350H760" stroke="#4a586d" stroke-width="4"/>
+
+  <!-- bike -->
+  <g fill="none" stroke="#0f1b2d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="290" cy="296" r="52"/>
+    <circle cx="510" cy="296" r="52"/>
+    <path d="M290 296L340 220H420L510 296"/>
+    <path d="M420 220l22-66h46"/>
+    <path d="M340 220c-14-22 2-42 30-42h56"/>
+    <path d="M318 176h52" stroke-width="12"/>
+    <path d="M360 350l-20-30" stroke-width="6"/>
+  </g>
+  <circle cx="290" cy="296" r="9" fill="#0f1b2d"/>
+  <circle cx="510" cy="296" r="9" fill="#0f1b2d"/>
+
+  <!-- leader lines -->
+  <g stroke="#1747b8" stroke-width="3" fill="none">
+    <path d="M510 296L585 232"/>
+    <path d="M488 154L560 110"/>
+    <path d="M370 178L330 118"/>
+    <path d="M300 252L200 172"/>
+    <path d="M430 262L560 360"/>
+    <path d="M360 342L240 372"/>
+  </g>
+  <g fill="#1747b8">
+    <circle cx="510" cy="296" r="6"/><circle cx="488" cy="154" r="6"/><circle cx="370" cy="178" r="6"/>
+    <circle cx="300" cy="252" r="6"/><circle cx="430" cy="262" r="6"/><circle cx="360" cy="342" r="6"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <!-- T -->
+    <g transform="translate(585 196)"><rect width="200" height="56" rx="12" fill="#1747b8"/><text x="14" y="25" font-weight="900" font-size="20" fill="#f6f8ff">T</text><text x="40" y="25" font-weight="800" font-size="15" fill="#f6f8ff">Tires &amp; wheels</text><text x="40" y="44" font-size="12" fill="#dfe8fb">pressure · tread · damage</text></g>
+    <!-- C controls -->
+    <g transform="translate(560 58)"><rect width="200" height="56" rx="12" fill="#14589b"/><text x="14" y="25" font-weight="900" font-size="20" fill="#f0f8ff">C</text><text x="40" y="25" font-weight="800" font-size="15" fill="#f0f8ff">Controls</text><text x="40" y="44" font-size="12" fill="#dbeafa">throttle · brakes · clutch</text></g>
+    <!-- L -->
+    <g transform="translate(220 58)"><rect width="220" height="56" rx="12" fill="#8a4b00"/><text x="14" y="25" font-weight="900" font-size="20" fill="#fff8ee">L</text><text x="40" y="25" font-weight="800" font-size="15" fill="#fff8ee">Lights &amp; electrics</text><text x="40" y="44" font-size="12" fill="#fdeccb">beams · signals · horn · warnings</text></g>
+    <!-- O -->
+    <g transform="translate(20 118)"><rect width="220" height="56" rx="12" fill="#17653a"/><text x="14" y="25" font-weight="900" font-size="20" fill="#f1fff6">O</text><text x="40" y="25" font-weight="800" font-size="15" fill="#f1fff6">Oil &amp; fluids</text><text x="40" y="44" font-size="12" fill="#dcf2e4">oil · coolant · brake · fuel</text></g>
+    <!-- C chassis -->
+    <g transform="translate(560 346)"><rect width="220" height="56" rx="12" fill="#b3261e"/><text x="14" y="25" font-weight="900" font-size="20" fill="#fff4f3">C</text><text x="40" y="25" font-weight="800" font-size="15" fill="#fff4f3">Chassis · chain / CVT</text><text x="40" y="44" font-size="12" fill="#fbe0dd">slack · belt feel · suspension</text></g>
+    <!-- S -->
+    <g transform="translate(20 354)"><rect width="220" height="48" rx="12" fill="#2b3a52"/><text x="14" y="30" font-weight="900" font-size="18" fill="#f6f8ff">S</text><text x="40" y="30" font-weight="800" font-size="15" fill="#f6f8ff">Stands &amp; cut-off switch</text></g>
+  </g>
+</svg>

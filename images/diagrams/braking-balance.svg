@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="Braking balance diagram: about 70 percent front brake and 30 percent rear brake, with ABS and TCS cues">
+  <rect width="800" height="420" fill="#eef2f9"/>
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="26" fill="#0f1b2d">Braking balance: about 70 / 30</text>
+
+  <!-- ground -->
+  <path d="M30 330H770" stroke="#4a586d" stroke-width="4"/>
+  <path d="M60 346h60M180 346h60M300 346h60M420 346h60M540 346h60M660 346h60" stroke="#8793a8" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- motorcycle facing right, scaled -->
+  <g transform="translate(60 52) scale(.85)">
+    <g fill="none" stroke="#0f1b2d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="250" cy="270" r="56"/>
+      <circle cx="570" cy="270" r="56"/>
+      <path d="M250 270L330 190H450L570 270"/>
+      <path d="M450 190l24-70h54"/>
+      <path d="M330 190c-14-24 4-46 34-46h70"/>
+    </g>
+    <circle cx="250" cy="270" r="10" fill="#0f1b2d"/>
+    <circle cx="570" cy="270" r="10" fill="#0f1b2d"/>
+    <!-- weight transfer -->
+    <path d="M340 100h140" stroke="#14589b" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14"/>
+    <path d="M484 84l30 16-30 16z" fill="#14589b"/>
+    <!-- front force arrow -->
+    <path d="M570 216V158" stroke="#1747b8" stroke-width="18" stroke-linecap="round"/>
+    <path d="M548 180l22-38 22 38z" fill="#1747b8"/>
+    <!-- rear force arrow -->
+    <path d="M250 222v22" stroke="#8a4b00" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="104" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#14589b">weight shifts forward under braking</text>
+
+  <!-- front label -->
+  <rect x="615" y="196" width="170" height="64" rx="14" fill="#1747b8"/>
+  <text x="700" y="226" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#f6f8ff">FRONT 70%</text>
+  <text x="700" y="247" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#f6f8ff">squeeze progressively</text>
+
+  <!-- rear label -->
+  <rect x="15" y="196" width="170" height="64" rx="14" fill="#8a4b00"/>
+  <text x="100" y="226" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#fff8ee">REAR 30%</text>
+  <text x="100" y="247" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff8ee">add smoothly</text>
+
+  <!-- cues -->
+  <rect x="30" y="364" width="350" height="44" rx="10" fill="#17653a"/>
+  <text x="205" y="391" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="15" fill="#f1fff6">ABS: squeeze &amp; hold. Pulsing is normal.</text>
+  <rect x="420" y="364" width="350" height="44" rx="10" fill="#b3261e"/>
+  <text x="595" y="391" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="15" fill="#fff4f3">TCS flashing = working. Stay smooth.</text>
+</svg>
